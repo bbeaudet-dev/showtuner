@@ -1,37 +1,45 @@
-# dependencies (bun install)
-node_modules
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+build/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
 
-# output
-out
-dist
-*.tgz
+# Swift Package Manager
+.build/
+Packages/
+Package.resolved
 
-# code coverage
-coverage
-*.lcov
+# CocoaPods
+Pods/
 
-# logs
-logs
-_.log
-report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
 
-# dotenv environment variable files
-.env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
-
-# caches
-.eslintcache
-.cache
-*.tsbuildinfo
-
-# IntelliJ based IDEs
-.idea
-
-# Finder (MacOS) folder config
+# OS files
 .DS_Store
+*.swp
+*~
 
-# PRD source document (binary, not tracked)
+# Environment / secrets
+.env
+.env.*
+
+# PRD source document
 *.docx

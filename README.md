@@ -1,6 +1,6 @@
 # Showtuner
 
-An always-listening app for piano bar environments. Showtuner identifies Broadway showtunes and cinema/Disney songs being performed live, fetches the lyrics, and scrolls through them in real time — synchronized to the actual live performance, not a studio recording.
+An always-listening iOS app for piano bar environments. Showtuner identifies Broadway showtunes being performed live, fetches the lyrics, and scrolls through them in real time — synchronized to the actual live performance, not a studio recording.
 
 ## The Problem
 
@@ -8,31 +8,45 @@ Existing tools like Shazam and Apple Music lyrics don't work at a piano bar. Sha
 
 ## Build Phases
 
-| Phase | Goal | Key Features |
-|-------|------|--------------|
-| **1 — Song ID + Static Lyrics** | Identify the song from live audio, display full lyrics | Mic listening, speech transcription, Broadway-constrained fuzzy search, lyrics fetch |
-| **2 — Live Lyric Tracking** | Auto-scroll lyrics synced to the live performance | LyricsAligner engine, forward-biased fuzzy match, hold during instrumentals, re-sync on verse skip |
-| **3 — Apple Music Integration** | Connect identified songs to user's Apple Music | Playlist add, session history, bulk export |
-| **4 — Melody Recognition** | Augment identification with pitch/melody detection | Audio fingerprinting, combined confidence scoring, phoneme-level matching |
+| Phase | Goal |
+|-------|------|
+| **1 — Song ID + Static Lyrics** | Identify the song from live audio and display full lyrics |
+| **2 — Live Lyric Tracking** | Auto-scroll lyrics synced to the live performance |
+| **3 — Apple Music Integration** | Add identified songs to Apple Music playlists |
+| **4 — Melody Recognition** | Augment identification with pitch/melody detection |
 
 ## Project Structure
 
 ```
-src/
-  models/          # Data types: Song, LyricsLine, SongGuess, AlignmentResult, SessionEntry
-  services/        # Core logic: AudioEngine, SpeechRecognizer, SongIdentifier, LyricsService, LyricsAligner
-  views/           # UI layer
-  viewmodels/      # State management, AppPhase state machine
-  resources/       # Static assets (broadway_corpus.json, etc.)
-```
-
-## Setup
-
-```bash
-bun install
+Showtuner/
+  App/                 # Entry point, environment setup
+  Models/              # Song, LyricsLine, SongGuess, AlignmentResult, SessionEntry
+  Services/            # AudioEngine, SpeechRecognizer, SongIdentifier, LyricsService, LyricsAligner
+  ViewModels/          # ShowtunerViewModel, AppPhase state machine
+  Views/               # SwiftUI views: Idle, Identification, Tracking, History
+  Resources/           # Assets, broadway_corpus.json
+ShowtunerTests/        # Unit tests
 ```
 
 ## Tech Stack
 
-- **Runtime:** [Bun](https://bun.sh)
-- **Language:** TypeScript
+- **Platform:** iOS 16+
+- **Language:** Swift 5.9+
+- **UI:** SwiftUI
+- **Audio:** AVAudioEngine
+- **Speech:** SFSpeechRecognizer (on-device)
+- **Music:** MusicKit
+- **Project generation:** [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+
+## Setup
+
+```bash
+# Install XcodeGen if you haven't already
+brew install xcodegen
+
+# Generate the Xcode project
+xcodegen generate
+
+# Open in Xcode
+open Showtuner.xcodeproj
+```
